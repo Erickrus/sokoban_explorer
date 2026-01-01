@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sokoban State Topology Explorer (No Zoom)</title>
+    
+    <!-- 1. Load THREE.JS (Stable Version) -->
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    
+    <!-- 2. Load 3D-FORCE-GRAPH (Stable Version) -->
+    <script src="https://unpkg.com/3d-force-graph@1.71.4/dist/3d-force-graph.min.js"></script>
+
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<div id="top-section">
+    <div id="input-panel">
+        <h3 style="margin:0">Sokoban Explorer</h3>
+        <p style="font-size: 0.8em; color:#888; margin:0;">
+            Enter map. Click Generate. Click nodes to view state.
+        </p>
+        
+        <textarea id="mapInput">
+####
+# .#
+#  #
+# P#
+# B#
+#  #
+####</textarea>
+
+        <button onclick="startAnalysis()">Generate State Graph</button>
+        <div id="status">Waiting for input...</div>
+        
+        <div class="legend">
+            <div><span class="dot" style="background:lime"></span>Start</div>
+            <div><span class="dot" style="background:gold"></span>Goal Reached</div>
+            <div><span class="dot" style="background:#555"></span>Intermediate</div>
+            <hr style="border-color:#333; margin: 5px 0;">
+            <div><span style="display:inline-block;width:20px;height:2px;background:white;vertical-align:middle;margin-right:5px;"></span> Reversible</div>
+            <div><span style="display:inline-block;width:20px;height:2px;background:linear-gradient(90deg, #333, #fff);vertical-align:middle;margin-right:5px;"></span> Irreversible</div>
+        </div>
+    </div>
+    
+    <div id="visual-panel">
+        <div style="color:#777; margin-bottom: 5px; font-size: 0.9em;">Selected State View</div>
+        <canvas id="boardCanvas" width="400" height="300"></canvas>
+    </div>
+</div>
+
+<div id="graph-section">
+    <div id="3d-graph"></div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
